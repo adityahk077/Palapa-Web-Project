@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PALAPA - UKM Pecinta Alam Politeknik Pajajaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fadeIn': 'fadeIn 1s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                        'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.1)',
+                    },
+                },
+            },
+            plugins: [
+                require('@tailwindcss/forms'),
+                require('@tailwindcss/typography'),
+            ],
+        }
+    </script>
+    <style>
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .hero-pattern {
+            background-color: #f0fdf4;
+            background-image: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23bbf7d0' fill-opacity='0.4'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            border: 2px solid #16a34a;
+            color: #16a34a;
+            font-weight: 500;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease;
+            background-color: transparent;
+        }
+        .btn-outline:hover {
+            background-color: #f0fdf4;
+        }
+        
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 5rem;
+            height: 0.25rem;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            border-radius: 9999px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-0.25rem);
+        }
+        
+        .nav-link {
+            position: relative;
+            color: #374151;
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #059669;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -0.25rem;
+            width: 0;
+            height: 0.125rem;
+            background-color: #059669;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .active {
+            color: #059669;
+            font-weight: 500;
+        }
+        
+        .active:after {
+            width: 100%;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        /* Efek daun jatuh */
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231a5f2b"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1.5-3.5c.5.1 1 .15 1.5.15 5.52 0 10-4.48 10-10h-3.5z"/><path d="M10 2c0 4.07 3.06 7.44 7 7.93V22h-2v-2.1c-1-.3-2-.9-2.7-1.7L12 17.5l-1.4-1.5c-.8.95-2 1.6-3.3 1.8v-9.3c1.2-.4 2-1.5 2-2.8 0-1.7-1.3-3-3-3S3 4.3 3 6c0 1.3.8 2.4 2 2.8v9.3c-1.2.2-2.5-.2-3.3-1.2l-.7-.8 1.5-1.5 1.5 1.5c.5.5 1.2.8 2 .8s1.5-.3 2-.8c.6.5 1.3.8 2 .8.7 0 1.4-.3 2-.8.5.5 1.2.8 2 .8s1.5-.3 2-.8l1.5-1.5L21 15l-.7.7c-.8 1-2.1 1.4-3.3 1.2V9.93c1.1-.4 2-1.1 2.7-2 .7-.9 1-2 1-3.13C22 5.1 17.9 1 12.5 1S3 5.1 3 10.5c0 .5.1 1 .2 1.5H1.1c-.1-.5-.1-1-.1-1.5C0 4.3 5.6-1 12.5-1S25 4.3 25 10.5c0 1.6-.3 3.1-.8 4.5h-2.1c.5-1.4.8-2.9.8-4.5 0-1.1-.2-2.1-.5-3.1-.8 1-1.8 1.8-3 2.3v10.3c1.5-.5 2.7-1.6 3.3-3.1l.7.7c-.7 1.9-2.2 3.3-4 3.7V22h-2V9.93c-3.94-.49-7-3.86-7-7.93z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            animation: falling linear infinite;
+            z-index: 0;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translate(0, -10%) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(100px, 100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+    <!-- Background dengan nuansa hutan -->
+    <div class="fixed inset-0 -z-10 bg-gradient-to-br from-green-900 via-green-800 to-emerald-900">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute top-20 left-10 w-16 h-16 opacity-30 animate-float">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute top-1/3 right-20 w-12 h-12 opacity-30 animate-float animation-delay-2000" style="transform: rotate(45deg);">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute bottom-1/4 left-1/4 w-20 h-20 opacity-30 animate-float animation-delay-4000" style="transform: rotate(-30deg);">
+        
+        <!-- Gambar pohon kecil -->
+        <img src="https://img.icons8.com/ios-filled/100/2E7D32/tree.png" alt="Pohon" class="absolute bottom-0 left-10 w-24 h-24 opacity-20">
+        <img src="https://img.icons8.com/ios-filled/100/2E7D32/tree.png" alt="Pohon" class="absolute bottom-0 right-10 w-32 h-32 opacity-20">
+        
+        <!-- Pola daun dekoratif -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxtYXNrIGlkPSJtYXNrIiB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ3aGl0ZSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNLTEsLTF2MTAyaDEwMlYtMUgtMXpNNTAsMzBjMC0xMCw4LTE4LDE4LTE4czE4LDgsMTgsMThzLTgsMTgtMTgsMThTNTAsNDAsNTAsMzB6IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48L21hc2s+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMxYTQxMmIiIG1hc2s9InVybCgjbWFzaykiLz48L3N2Zz4=');"></div>
+    </div>
+    
+    <!-- Overlay untuk konten dengan nuansa daun -->
+    <div class="relative bg-gradient-to-b from-white/95 to-emerald-50/90 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-emerald-700 to-green-700 shadow-lg fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <img src="image/logo palapa polos.png" alt="Logo PALAPA" class="h-12 w-12">
+                    <span class="ml-3 text-xl font-bold text-white">PALAPA</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-white hover:text-emerald-100 font-medium transition duration-300 px-3 py-2 rounded-md">Beranda</a>
+                    <a href="#tentang" class="text-white hover:text-emerald-100 font-medium transition duration-300 px-3 py-2 rounded-md">Tentang Kami</a>
+                    <a href="#ekspedisi" class="text-white hover:text-emerald-100 font-medium transition duration-300 px-3 py-2 rounded-md">Ekspedisi</a>
+                    <a href="#kontak" class="bg-white text-emerald-700 hover:bg-emerald-50 px-6 py-2 rounded-lg font-medium transition duration-300 shadow-md">Hubungi Kami</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="mobile-menu-button p-2 text-white hover:text-emerald-100 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section dengan nuansa daun -->
+    <section id="beranda" class="py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-r from-emerald-800 to-green-800">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute -top-10 -right-10 w-40 h-40 opacity-20 rotate-45">
+        <img src="https://img.icons8.com/ios-filled/100/2E7D32/leaf.png" alt="Daun" class="absolute -bottom-20 -left-20 w-60 h-60 opacity-20 -rotate-12">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute top-1/4 left-1/4 w-24 h-24 opacity-30 animate-float">
+        
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="text-center py-16 md:py-24">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+                    <span class="block">PALAPA</span>
+                    <span class="text-emerald-200">Pecinta Alam Politeknik Pajajaran</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-8">
+                    Wadah bagi mahasiswa Politeknik Pajajaran untuk mengeksplorasi keindahan alam, 
+                    mengasah jiwa kepemimpinan, dan berkontribusi bagi lingkungan.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#tentang" class="bg-white text-emerald-800 hover:bg-emerald-50 px-6 py-3 rounded-lg font-medium transition duration-300 shadow-md">
+                        Jelajahi Lebih Lanjut
+                    </a>
+                    <a href="#ekspedisi" class="bg-emerald-700 text-white hover:bg-emerald-600 px-6 py-3 rounded-lg font-medium transition duration-300 border border-white/20 shadow-md">
+                        Lihat Ekspedisi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/8BC34A/leaf.png" alt="Daun" class="absolute -top-10 -right-10 w-32 h-32 opacity-20">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute bottom-10 left-10 w-16 h-16 opacity-30 rotate-45">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Tentang PALAPA</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-gray-700 mb-6">
+                        PALAPA (Pecinta Alam Politeknik Pajajaran) merupakan Unit Kegiatan Mahasiswa (UKM) yang berada di kampus Politeknik Pajajaran ICB Bandung. 
+                        Berdiri pada tanggal 14 Juni 2006, PALAPA telah melahirkan 14 angkatan dengan lebih dari 100 anggota yang terus beregenerasi hingga saat ini.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Mengembangkan minat dan bakat di bidang kepencintaalaman</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Membangun karakter dan kepemimpinan melalui kegiatan alam bebas</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="ml-3 text-gray-700">Melestarikan alam dan lingkungan sekitar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                    <img src="image/Struktur Organisasi Palapa.jpg" alt="Struktur Organisasi Palapa" class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur Organisasi -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white/80 relative">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/8BC34A/leaf.png" alt="Daun" class="absolute -bottom-10 -left-10 w-64 h-64 opacity-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Struktur Organisasi</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Kepengurusan PALAPA Periode 2025/2026</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Ketua</h3>
+                    <p class="text-primary font-medium">Syifa Awalina (Iteung)</p>
+                    <p class="text-sm text-gray-500 mt-1">Periode 2025/2026</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Bendahara</h3>
+                    <p class="text-primary font-medium">Syalwa Nurrahma (Bonti)</p>
+                    <p class="text-sm text-gray-500 mt-1">Periode 2025/2026</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Sekretaris</h3>
+                    <p class="text-primary font-medium">Neng Rohaeni (Sekjen)</p>
+                    <p class="text-sm text-gray-500 mt-1">Periode 2025/2026</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Humas</h3>
+                    <p class="text-primary font-medium">Talitha Nabila Fauziah (Betmen)</p>
+                    <p class="text-sm text-gray-500 mt-1">Periode 2025/2026</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Logistik</h3>
+                    <p class="text-primary font-medium">M. Sidik Noor Fauzi (Centang)</p>
+                    <p class="text-sm text-gray-500 mt-1">Periode 2025/2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekspedisi -->
+    <section id="ekspedisi" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/8BC34A/deciduous-tree.png" alt="Pohon" class="absolute top-1/2 right-0 w-32 h-32 opacity-20">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute top-20 right-20 w-12 h-12 opacity-30 rotate-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Ekspedisi</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Perjalanan dan petualangan yang telah kami lakukan</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                    <thead class="bg-green-800 text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left">No</th>
+                            <th class="py-3 px-4 text-left">Tempat</th>
+                            <th class="py-3 px-4 text-left">Tanggal</th>
+                            <th class="py-3 px-4 text-left">Keterangan</th>
+                            <th class="py-3 px-4 text-left">Dokumentasi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-4">1</td>
+                            <td class="py-4 px-4 font-medium">Gn. Merbabu</td>
+                            <td class="py-4 px-4">06-13 Juni 2024</td>
+                            <td class="py-4 px-4">Pengembaraan anggota muda angkatan ke 14 Halimun Viriya "Kekuatan yang ada di dalam kabut"</td>
+                            <td class="py-4 px-4">
+                                <a href="javascript:void(0);" class="text-emerald-600 hover:text-emerald-800 font-medium gallery-link" data-src="\Image\Mount Merbabu.jpg" data-alt="Gunung Merbabu - Ekspedisi 2024">Lihat Foto</a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-4">2</td>
+                            <td class="py-4 px-4 font-medium">Gn. Lawu</td>
+                            <td class="py-4 px-4">14-21 Agustus 2024</td>
+                            <td class="py-4 px-4">Pengembaraan anggota muda angkatan ke 13 Jharna Chandani "Sinar Bulan Di Gelap Malam"</td>
+                            <td class="py-4 px-4">
+                                <a href="javascript:void(0);" class="text-emerald-600 hover:text-emerald-800 font-medium gallery-link" data-src="Image\Mount Lawu.jpg" data-alt="Gunung Lawu - Ekspedisi 2024">Lihat Foto</a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="py-4 px-4">3</td>
+                            <td class="py-4 px-4 font-medium">Tb. Parang</td>
+                            <td class="py-4 px-4">26-29 Juni 2025</td>
+                            <td class="py-4 px-4">Ekspedisi Panjat Tebing Palapa Vol.1</td>
+                            <td class="py-4 px-4">
+                                <a href="javascript:void(0);" class="text-emerald-600 hover:text-emerald-800 font-medium gallery-link" data-src="Image\Tebing Parang.jpg" data-alt="Tebing Parang - Ekspedisi 2025">Lihat Foto</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8 bg-white/80 relative">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/8BC34A/leaf.png" alt="Daun" class="absolute -top-20 -left-20 w-40 h-40 opacity-20 -rotate-45">
+        <img src="https://img.icons8.com/ios-filled/100/4CAF50/leaf.png" alt="Daun" class="absolute bottom-10 right-10 w-20 h-20 opacity-30 rotate-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-emerald-800 mb-4">Hubungi Kami</h2>
+                <div class="w-24 h-1 bg-emerald-600 mx-auto"></div>
+                <p class="mt-4 text-emerald-700 max-w-2xl mx-auto">Mari berkolaborasi dan bergabung bersama kami di PALAPA</p>
+            </div>
+            <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-8 relative overflow-hidden">
+                <!-- Elemen daun kecil -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-green-100 rounded-full mix-blend-multiply filter blur-xl opacity-10"></div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 mt-1">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-gray-600">Politeknik Pajajaran ICB Bandung</p>
+                                    <p class="text-sm text-gray-500">Jl. Peta No.177, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat 40233</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-3 text-gray-600">palapa@poltekpa.ac.id</p>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <p class="ml-3 text-gray-600">+62 123 4567 890</p>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-medium text-gray-900 mb-3">Ikuti Kami</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-gray-500 hover:text-primary">
+                                    <span class="sr-only">Instagram</span>
+                                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="text-gray-500 hover:text-primary">
+                                    <span class="sr-only">Facebook</span>
+                                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="text-gray-500 hover:text-primary">
+                                    <span class="sr-only">YouTube</span>
+                                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                                <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 p-2 border">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 p-2 border">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Pesan</label>
+                                <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 p-2 border"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-opacity-90 transition duration-300">Kirim Pesan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-green-900 to-emerald-900 text-white py-8 relative overflow-hidden">
+        <!-- Gambar daun dekoratif -->
+        <img src="https://img.icons8.com/ios-filled/100/FFFFFF/leaf.png" alt="Daun" class="absolute -top-20 -right-20 w-40 h-40 opacity-10">
+        <img src="https://img.icons8.com/ios-filled/100/FFFFFF/leaf.png" alt="Daun" class="absolute -bottom-20 -left-20 w-60 h-60 opacity-10 rotate-45">
+        <img src="https://img.icons8.com/ios-filled/100/FFFFFF/deciduous-tree.png" alt="Pohon" class="absolute bottom-0 right-1/4 w-32 h-32 opacity-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="flex items-center">
+                    <img src="image/logo palapa polos.png" alt="Logo PALAPA" class="h-10 w-10">
+                    <span class="ml-3 text-xl font-bold">PALAPA</span>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <p class="text-sm text-gray-400">&copy; 2025 PALAPA - UKM Pecinta Alam Politeknik Pajajaran. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-opacity-90 transition duration-300 hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <!-- Modal untuk Galeri -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="relative max-w-5xl w-full mx-4">
+            <button id="closeModal" class="absolute -top-12 right-0 text-white hover:text-emerald-300 transition-colors">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="bg-white rounded-lg overflow-hidden shadow-2xl">
+                <div class="p-1 bg-gradient-to-r from-emerald-600 to-green-600">
+                    <img id="modalImage" src="" alt="" class="w-full h-auto max-h-[70vh] object-contain mx-auto">
+                </div>
+                <p id="modalCaption" class="text-center text-gray-700 py-3 px-4 bg-white"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const closeModal = document.getElementById('closeModal');
+            
+            // Function to handle image loading errors
+            function handleImageError(img, errorMessage = '') {
+                console.error('Error loading image:', img.src, errorMessage);
+                const container = img.parentElement;
+                container.innerHTML = `
+                    <div class="bg-red-50 p-4 rounded-lg text-center">
+                        <svg class="mx-auto h-12 w-12 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <p class="mt-2 text-red-600 font-medium">Gagal memuat gambar</p>
+                        <p class="text-sm text-red-500 mt-1">${img.alt || 'Gambar tidak tersedia'}</p>
+                        ${errorMessage ? `<p class="text-xs text-red-400 mt-2">${errorMessage}</p>` : ''}
+                    </div>
+                `;
+            }
+            
+            // Add error handler to modal image
+            modalImg.onerror = function() {
+                handleImageError(this, 'Gagal menampilkan gambar');
+            };
+            
+            // Add event listeners to all gallery links
+            document.querySelectorAll('.gallery-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Get and clean the image path
+                    let imgSrc = this.getAttribute('data-src')
+                        .replace(/^[\\/]+/, '')  // Remove leading slashes
+                        .replace(/\\/g, '/');     // Convert backslashes to forward slashes
+                    
+                    const imgAlt = this.getAttribute('data-alt') || 'Galeri Foto';
+                    
+                    console.log('Mencoba memuat gambar:', imgSrc);
+                    
+                    // Show loading state
+                    modalImg.src = '';
+                    modalCaption.textContent = 'Memuat...';
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Create a new image to check if it loads
+                    const img = new Image();
+                    img.onload = function() {
+                        console.log('Gambar berhasil dimuat:', imgSrc);
+                        modalImg.src = imgSrc;
+                        modalImg.alt = imgAlt;
+                        modalCaption.textContent = imgAlt;
+                    };
+                    img.onerror = function() {
+                        console.error('Gagal memuat gambar:', imgSrc);
+                        const errorMsg = `Tidak dapat memuat gambar: ${imgSrc}. 
+                                        Pastikan file ada di folder Image/ dan formatnya didukung.`;
+                        handleImageError(modalImg, errorMsg);
+                    };
+                    
+                    // Try to load the image
+                    try {
+                        img.src = imgSrc;
+                        if (img.complete) {
+                            img.onload();
+                        }
+                    } catch (err) {
+                        console.error('Error saat memuat gambar:', err);
+                        handleImageError(modalImg, 'Terjadi kesalahan saat memuat gambar');
+                    }
+                });
+            });
+            
+            // Close modal when clicking the close button
+            closeModal.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside the image
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</html>
