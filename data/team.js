@@ -34,4 +34,11 @@ export const teamMembers = [
         position: "Logistik",
         period: "2025/2026"
     }
+    {
+         id: 6,
+        name: "Aditya Hibatillah K",
+        nickname: "Gaber",
+        position: "Teknisi",
+        period: "2025/2026"
+    }
 ];
